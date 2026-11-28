@@ -473,7 +473,7 @@ class insertfunctionsdialog(wx.Dialog):
                 pass
         
         # Mark root as loaded
-        self.loaded_nodes.add(id(self.rootnode))
+        self.loaded_nodes.add(self.rootnode)
         self.tree_initialized = True
     
     def _load_module_content(self, module_node):
@@ -483,9 +483,10 @@ class insertfunctionsdialog(wx.Dialog):
         # Entferne Platzhalter
         child = self.tree.GetFirstChild(module_node)[0]
         while child:
+            next_child = self.tree.GetNextSibling(child)
             if self.tree.GetItemData(child) == "placeholder":
                 self.tree.Delete(child)
-            child = self.tree.GetNextSibling(child)
+            child = next_child
         
         ml = sys.modules
         if module_name not in ml:
@@ -521,7 +522,7 @@ class insertfunctionsdialog(wx.Dialog):
                 pass
         
         # Mark module as loaded
-        self.loaded_nodes.add(id(module_node))
+        self.loaded_nodes.add(module_node)
     
     def _load_class_content(self, class_node):
         """Load the content of a class (methods and properties)"""
@@ -532,9 +533,10 @@ class insertfunctionsdialog(wx.Dialog):
         # Entferne Platzhalter
         child = self.tree.GetFirstChild(class_node)[0]
         while child:
+            next_child = self.tree.GetNextSibling(child)
             if self.tree.GetItemData(child) == "placeholder":
                 self.tree.Delete(child)
-            child = self.tree.GetNextSibling(child)
+            child = next_child
         
         ml = sys.modules
         if module_name not in ml:
@@ -564,10 +566,11 @@ class insertfunctionsdialog(wx.Dialog):
             pass
         
         # Mark class as loaded
-        self.loaded_nodes.add(id(class_node))
+        self.loaded_nodes.add(class_node)
     
     def on_tree_item_expanding(self, event):
         """Event handler for tree node expansion"""
+        event.Skip()
         if self.dialog_closed:
             return
         
@@ -575,7 +578,7 @@ class insertfunctionsdialog(wx.Dialog):
         item_data = self.tree.GetItemData(item)
         
         # If node already loaded, do nothing
-        if id(item) in self.loaded_nodes:
+        if item in self.loaded_nodes:
             return
         
         # Root expand - load modules
@@ -777,6 +780,7 @@ class insertfunctionsdialog(wx.Dialog):
             return f"Syntax: {method_name}()"
 
     def on_selection_changed(self, event):
+        event.Skip()
         # Schütze vor Aufrufen während der Initialisierung oder nach dem Schließen
         if self.dialog_closed:
             return
@@ -2327,9 +2331,7 @@ class scriptmanager_mainwindow(wx.Frame):
         filemenu.Append(self.ID_CLOSE_FILE, _("&Close file\tctrl+f4"), _("Close the current file tab"))
         filemenu.Append(self.ID_BUILD_ADDON, _("&build add-on..."), _("Create a distributable add-on from scratchpad contents"))
         filemenu.AppendSeparator()
-        quitItem = wx.MenuItem(
-            filemenu, self.ID_QUIT, _("&Quit\tAlt+F4"), _("Quit the Application"))
-        filemenu.AppendItem(quitItem)
+        filemenu.Append(self.ID_QUIT, _("&Quit\tAlt+F4"), _("Quit the Application"))
         filenew.Append(110, _("&empty file\tctrl+n"))
         filenew.Append(111, _("&appmodule"))
         filenew.Append(112, _("&global plugin"))
@@ -2350,12 +2352,8 @@ class scriptmanager_mainwindow(wx.Frame):
         edit.Append(215, _("se&ttings...\tctrl+,"), _("Configure Script Manager editor settings"))
         scripts.Append(223, _("&new definition...\tctrl+e"), _("Create a new script or function definition"))
         edit.Append(207, _("&find...\tctrl+f"))
-        findnextitem = wx.MenuItem(edit, 208, _("find &next\tf3"))
-        findnextitem.Enable(True)
-        edit.AppendItem(findnextitem)
-        findprevitem = wx.MenuItem(edit, 209, _("find previous\tshift+f3"))
-        findprevitem.Enable(True)
-        edit.AppendItem(findprevitem)
+        edit.Append(208, _("find &next\tf3"))
+        edit.Append(209, _("find previous\tshift+f3"))
         edit.Append(210, _("r&eplace\tctrl+h"))
         edit.Append(211, _("go to &line...\tctrl+g"))
         scripts.Append(
@@ -2801,10 +2799,10 @@ class scriptmanager_mainwindow(wx.Frame):
         for index in range(page_count):
             editor = self.notebook.GetPage(index)
             label = self._get_editor_title_filename(editor)
-            label += self._get_tab_shortcut_suffix(index)
-            menu_item = self.tabsMenu.Append(self._get_tab_menu_id_for_index(index), label)
             if index == current_selection:
-                menu_item.SetItemLabel(_("{label} (current)").format(label=label))
+                label = _("{label} (current)").format(label=label)
+            label += self._get_tab_shortcut_suffix(index)
+            self.tabsMenu.Append(self._get_tab_menu_id_for_index(index), label)
 
     def _onNotebookPageChanged(self, event):
         self.text = self._get_active_editor()

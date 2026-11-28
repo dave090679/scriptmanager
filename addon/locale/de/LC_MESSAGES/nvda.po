@@ -79,6 +79,9 @@ msgstr ""
 "Scratchpad-abhängige Funktionen bleiben nicht verfügbar, bis die Scratchpad-"
 "Verarbeitung in den erweiterten NVDA-Einstellungen aktiviert ist."
 
+msgid "Scratchpad-dependent functions are not currently available in Linda."
+msgstr "Scratchpad-abhängige Funktionen sind in Linda derzeit nicht verfügbar."
+
 #: addon/globalPlugins/scriptmanager/__init__.py:243
 msgid ""
 "Editor options such as definition filter, docstring/error translation, "

@@ -17,7 +17,7 @@ Mit dem Script Manager kannst du:
 
 ## Voraussetzungen
 
-- NVDA (für Scratchpad-abhängige Funktionen muss die Scratchpad-Verarbeitung in den erweiterten NVDA-Einstellungen manuell aktiviert sein).
+- NVDA oder der Linux-Port Linda. Unter Windows muss für Scratchpad-abhängige Funktionen die Scratchpad-Verarbeitung in den erweiterten NVDA-Einstellungen manuell aktiviert sein.
 - Schreibrechte auf den NVDA-Benutzerordner.
 
 ## Globale Tastenkombinationen
@@ -45,6 +45,7 @@ Dadurch kannst du vorhandene Logik schnell übernehmen und lokal anpassen.
 Wenn Scratchpad deaktiviert ist, öffnet der Script Manager weiterhin mit einer leeren Datei, aber alle Scratchpad-abhängigen Befehle bleiben ausgegraut bzw. nicht verfügbar.
 
 Um diese Funktionen zu nutzen, muss die Scratchpad-Verarbeitung ausdrücklich in den erweiterten NVDA-Einstellungen aktiviert werden.
+In Linda unter Linux bleiben Scratchpad-abhängige Funktionen derzeit unabhängig von dieser Einstellung deaktiviert. Der Editor kann weiterhin gewöhnliche Dateien öffnen, bearbeiten und speichern.
 
 ## Script-Manager-Fenster
 
@@ -178,17 +179,14 @@ Hinweis: Das Einblenden geblacklisteter Module kann die Performance im Dialog ve
 
 Im NVDA-Einstellungsdialog gibt es die Kategorie "Script Manager" mit folgenden Optionen:
 
-- Scratchpad bei Bedarf aktivieren:
-  Nachfragen (Standard)
-  Ja (immer automatisch aktivieren)
-  Nein (nie aktivieren)
+- Hinweis zur Verfügbarkeit Scratchpad-abhängiger Funktionen
 - Modul-Blacklist in "Funktion einfügen" einschließen
 - Übersetzungsoptionen (Checkliste):
   - Docstrings übersetzen
   - Fehlermeldungen übersetzen
 - Add-on-Ordner-Hinweis anzeigen: zeigt beim Öffnen des temporären Add-on-Ordners (während der Add-on-Erstellung) einen Hinweisdialog an; kann dauerhaft deaktiviert werden.
 
-Wenn "Scratchpad bei Bedarf aktivieren" auf "Nein" steht und Scratchpad deaktiviert ist, werden alle Scratchpad-pflichtigen Menüpunkte automatisch ausgegraut.
+Wenn Scratchpad deaktiviert ist, werden alle Scratchpad-pflichtigen Menüpunkte automatisch ausgegraut. Unter Linda gilt dies derzeit unabhängig von der Scratchpad-Einstellung.
 
 ## Fehlerprüfung und Fehlernavigation
 
@@ -302,12 +300,12 @@ Das Vorschaufeld „Name des Zielobjekts" zeigt jederzeit den ermittelten Namen 
 13. Je Typ einmal speichern, dann die Datei neu laden und erneut Speichern unter öffnen.
 14. Erwartung: Als Startordner wird das Verzeichnis der geladenen Datei vorgeschlagen.
 
-### Mini-Checkliste: Scratchpad-Policy = Nein
+### Mini-Checkliste: Scratchpad nicht verfügbar
 
-1. NVDA-Einstellungen > Script Manager öffnen und "Scratchpad bei Bedarf aktivieren" auf "Nein" setzen.
-2. Sicherstellen, dass Scratchpad in NVDA deaktiviert ist.
+1. Sicherstellen, dass Scratchpad in NVDA deaktiviert ist, oder Linda verwenden.
+2. Script Manager öffnen.
 3. Menü öffnen und prüfen: Scratchpad-pflichtige Einträge sind ausgegraut (z. B. Datei > Neu > Appmodule, Add-on bauen).
-4. Erwartung: Diese Aktionen bleiben gesperrt, bis Scratchpad wieder aktiviert oder die Policy geändert wird.
+4. Erwartung: Diese Aktionen bleiben gesperrt, bis Scratchpad unter Windows aktiviert ist; unter Linda bleiben sie derzeit gesperrt.
 
 ## Bekannte Hinweise
 

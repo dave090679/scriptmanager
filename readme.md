@@ -25,7 +25,7 @@ Important: If the navigator follows keyboard focus, press NVDA+7 (top number row
 
 ## NVDA menu integration
 
-- NVDA menu > Tools > Script Manager: opens Script Manager for the currently focused application.
+- NVDA menu > Tools > Script Manager: opens Script Manager with an empty file.
 - NVDA menu > Preferences > Script Manager labeling methods: configures automatic labeling method priority.
 - NVDA settings > Script Manager: shows the scratchpad requirement and configures insert-function blacklist visibility, docstring translation, and the temp-folder hint.
 
@@ -35,7 +35,8 @@ Several Script Manager actions require NVDA scratchpad processing (for example c
 
 - Script Manager no longer shows its own activation prompt for scratchpad.
 - If scratchpad is disabled, scratchpad-dependent commands stay unavailable/greyed out.
-- To use these commands, enable Scratchpad processing manually in NVDA's Advanced settings.
+- On Windows, enable Scratchpad processing manually in NVDA's Advanced settings to use these commands.
+- In Linda on Linux, scratchpad-dependent commands remain unavailable; the editor can still open and save ordinary files.
 
 ## What is included
 

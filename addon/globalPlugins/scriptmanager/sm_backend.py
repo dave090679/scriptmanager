@@ -285,9 +285,12 @@ def set_indent_width(width):
 
 
 def is_scratchpad_enabled():
+	# Keep Linda's scratchpad-dependent actions disabled until they are supported.
+	if sys.platform == "linux":
+		return False
 	try:
 		return bool(config.conf["development"]["enableScratchpadDir"])
-	except Exception:
+	except (KeyError, AttributeError):
 		return False
 
 
@@ -300,9 +303,12 @@ def set_scratchpad_enabled(enabled):
 
 
 def get_scratchpad_disabled_message(reasonText=""):
-	message = _(
-		"Scratchpad processing is disabled. Enable it in NVDA's Advanced settings to use this action."
-	)
+	if sys.platform == "linux":
+		message = _("Scratchpad-dependent functions are not currently available in Linda.")
+	else:
+		message = _(
+			"Scratchpad processing is disabled. Enable it in NVDA's Advanced settings to use this action."
+		)
 	if reasonText:
 		return "{reason}\n\n{message}".format(reason=reasonText, message=message)
 	return message

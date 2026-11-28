@@ -8,6 +8,7 @@ import api
 import ui
 import addonHandler
 import config
+import globalVars
 import languageHandler
 import os
 import shutil
@@ -230,6 +231,8 @@ class ScriptManagerSettingsPanel(settingsDialogs.SettingsPanel):
 			wx.StaticText(
 				self,
 				label=_(
+					"Scratchpad-dependent functions are not currently available in Linda."
+					if sys.platform == "linux" else
 					"Scratchpad-dependent functions stay unavailable until Scratchpad processing is enabled in NVDA's Advanced settings."
 				),
 			)
@@ -1221,8 +1224,7 @@ def _ensure_user_appmodule(appname):
 
 
 def _get_label_method_settings_path():
-	config_dir = os.path.dirname(sm_backend.get_scratchpad_dir(ensure_exists=True, ensure_subdirs=True))
-	return os.path.join(config_dir, LABEL_METHOD_SETTINGS_FILENAME)
+	return os.path.join(globalVars.appArgs.configPath, LABEL_METHOD_SETTINGS_FILENAME)
 
 
 def _normalize_label_method_order(order):
