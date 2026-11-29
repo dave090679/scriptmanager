@@ -20,12 +20,12 @@ addon_info = {
 	"addon-description": _("""This add-on uses an own-built editor to create an appmodule for the currently running aplication.
 """),
 	# version
-	"addon-version": "1.0-beta19",
+	"addon-version": "1.0-beta20",
 	# Author(s)
 	"addon-author": "David Parduhn <xkill85@gmx.net>",
 	# URL for the add-on documentation support
 	"addon-url": None,
-	"lastTestedNVDAVersion": "2026.2"
+	"lastTestedNVDAVersion": "2026.3.1"
 }
 
 import os.path

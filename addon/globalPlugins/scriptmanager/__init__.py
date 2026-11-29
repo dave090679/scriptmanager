@@ -231,8 +231,6 @@ class ScriptManagerSettingsPanel(settingsDialogs.SettingsPanel):
 			wx.StaticText(
 				self,
 				label=_(
-					"Scratchpad-dependent functions are not currently available in Linda."
-					if sys.platform == "linux" else
 					"Scratchpad-dependent functions stay unavailable until Scratchpad processing is enabled in NVDA's Advanced settings."
 				),
 			)

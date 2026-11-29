@@ -35,8 +35,8 @@ Several Script Manager actions require NVDA scratchpad processing (for example c
 
 - Script Manager no longer shows its own activation prompt for scratchpad.
 - If scratchpad is disabled, scratchpad-dependent commands stay unavailable/greyed out.
-- On Windows, enable Scratchpad processing manually in NVDA's Advanced settings to use these commands.
-- In Linda on Linux, scratchpad-dependent commands remain unavailable; the editor can still open and save ordinary files.
+- Enable Scratchpad processing manually in the Advanced settings of NVDA on Windows or Linda on Linux to use these commands.
+- When Scratchpad is disabled, the editor can still open and save ordinary files.
 
 ## What is included
 
