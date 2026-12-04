@@ -16,6 +16,25 @@ msgstr ""
 "X-Generator: Poedit 3.10\n"
 "X-Poedit-SearchPath-0: .\n"
 
+msgid "&Platforms (comma-separated):"
+msgstr "&Plattformen (durch Kommas getrennt):"
+
+msgid "Please enter valid platform names separated by commas."
+msgstr "Bitte gültige Plattformnamen durch Kommas getrennt eingeben."
+
+msgid "Automatically close the error list on 'Go to'"
+msgstr "Fehlerliste bei „Wechseln zu“ automatisch schließen"
+
+msgid "The default file manager could not be started."
+msgstr "Der Standard-Dateimanager konnte nicht gestartet werden."
+
+msgid ""
+"The add-on folder could not be opened.\n"
+"{error}"
+msgstr ""
+"Der Add-on-Ordner konnte nicht geöffnet werden.\n"
+"{error}"
+
 #: addon/globalPlugins/scriptmanager/__init__.py:33
 msgid "A: Text child objects"
 msgstr "A: Text-Unterobjekte"

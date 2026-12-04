@@ -51,7 +51,9 @@ Several Script Manager actions require NVDA scratchpad processing (for example c
 ## Version
 
 - Current development line in this repository: 1.0-dev
-- Last tested NVDA version (manifest): 2025.3.3
+- Minimum NVDA version (manifest): 2025.3.3
+- Last tested NVDA version (manifest): 2026.3.1
+- Supported platforms (manifest): Windows and Linux (Linda)
 
 ## Release automation
 

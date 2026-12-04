@@ -67,8 +67,8 @@ Das Fenster öffnet sich bildschirmfüllend und enthält einen mehrzeiligen Edit
 
 **Add-on erstellen (zweistufig):**
 
-1. Der Assistent fragt Manifest-Daten ab und bereitet einen temporären Add-on-Ordner vor.
-2. Anschließend wirst du gefragt: „Jetzt abschließen" oder „Ordner öffnen" (um vor dem Verpacken zusätzliche Dateien einzufügen). Nach dem Öffnen erscheint ein Hinweisdialog, der sich dauerhaft deaktivieren lässt.
+1. Der Assistent fragt Manifest-Daten ab und bereitet einen temporären Add-on-Ordner vor. Bei „Plattformen“ können mehrere Plattformnamen durch Kommas getrennt angegeben werden; der Vorgabewert entspricht `sys.platform` des laufenden Systems.
+2. Anschließend wirst du gefragt: „Jetzt abschließen" oder „Ordner öffnen" (um vor dem Verpacken zusätzliche Dateien einzufügen). Der Ordner wird im Standard-Dateimanager geöffnet. Nach dem Öffnen erscheint ein Hinweisdialog, der sich dauerhaft deaktivieren lässt.
 3. Nach dem Abschließen wird das fertige `.nvda-addon`-Paket erstellt; du kannst es direkt zum Testen installieren.
 
 Bei ungespeicherten Änderungen wirst du vor Neu/Öffnen/Beenden gefragt, ob gespeichert werden soll.
@@ -104,6 +104,7 @@ Bei ungespeicherten Änderungen wirst du vor Neu/Öffnen/Beenden gefragt, ob ges
 - Scriptfehler prüfen (Ctrl+Umschalt+E)
 
 Hinweis: Den Definitionsfilter stellst du in Bearbeiten > Einstellungen (Ctrl+,) um.
+Hier kannst du auch „Fehlerliste bei Wechseln zu automatisch schließen“ aktivieren. Dann schließt sich die Fehlerliste bei Enter, Doppelklick oder „Wechseln zu“ und der Fokus kehrt zum Editor zurück. Standardmäßig bleibt die Liste beim Wechseln geöffnet.
 
 ### Menü Hilfe
 

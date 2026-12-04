@@ -1579,6 +1579,11 @@ class addonmanifestdialog(wx.Dialog):
             wx.TextCtrl,
             value=self.manifest_data["addon_lastTestedNVDAVersion"],
         )
+        self.addon_platforms_ctrl = sHelper.addLabeledControl(
+            _("&Platforms (comma-separated):"),
+            wx.TextCtrl,
+            value=self.manifest_data["addon_platforms"],
+        )
         self.addon_update_channel_ctrl = sHelper.addLabeledControl(
             _("&Update channel:"),
             wx.ComboBox,
@@ -1655,6 +1660,7 @@ class addonmanifestdialog(wx.Dialog):
             "addon_docFileName": self.addon_doc_file_ctrl.GetValue().strip(),
             "addon_minimumNVDAVersion": self.addon_minimum_nvda_ctrl.GetValue().strip(),
             "addon_lastTestedNVDAVersion": self.addon_last_tested_ctrl.GetValue().strip(),
+            "addon_platforms": self.addon_platforms_ctrl.GetValue().strip(),
             "addon_updateChannel": self.addon_update_channel_ctrl.GetValue().strip(),
             "addon_license": self.addon_license_ctrl.GetValue().strip(),
             "addon_licenseURL": self.addon_license_url_ctrl.GetValue().strip(),
@@ -1694,6 +1700,11 @@ class addonmanifestdialog(wx.Dialog):
         if not manifest_data["addon_author"]:
             self.addon_author_ctrl.SetFocus()
             return _("Please enter an add-on author.")
+
+        platforms = manifest_data["addon_platforms"].split(",")
+        if not all(re.fullmatch(r"[A-Za-z0-9_-]+", platform.strip()) for platform in platforms):
+            self.addon_platforms_ctrl.SetFocus()
+            return _("Please enter valid platform names separated by commas.")
 
         for field_name, ctrl in (
             ("addon_url", self.addon_url_ctrl),
@@ -2197,6 +2208,11 @@ class EditorSettingsDialog(wx.Dialog):
         )
         self.includeBlacklistCheckBox.SetValue(sm_backend.get_include_blacklisted_modules())
 
+        self.closeErrorListCheckBox = sHelper.addItem(
+            wx.CheckBox(self, label=_("Automatically close the error list on 'Go to'"))
+        )
+        self.closeErrorListCheckBox.SetValue(sm_backend.get_close_error_list_on_go_to())
+
         translation_values = {
             "translateDocstrings": sm_backend.get_translate_docstrings_enabled(),
             "translateErrorMessages": sm_backend.get_translate_error_messages_enabled(),
@@ -2250,6 +2266,7 @@ class EditorSettingsDialog(wx.Dialog):
         return {
             "jumpMode": jump_mode,
             "includeBlacklistedModules": self.includeBlacklistCheckBox.GetValue(),
+            "closeErrorListOnGoTo": self.closeErrorListCheckBox.GetValue(),
             "translateDocstrings": translation_values.get("translateDocstrings", False),
             "translateErrorMessages": translation_values.get("translateErrorMessages", False),
             "indentWithSpaces": self.replaceTabsCheckBox.GetValue(),
@@ -3333,6 +3350,7 @@ class scriptmanager_mainwindow(wx.Frame):
                 values = dlg.getValues()
                 sm_backend.set_jump_mode(values["jumpMode"])
                 sm_backend.set_include_blacklisted_modules(values["includeBlacklistedModules"])
+                sm_backend.set_close_error_list_on_go_to(values["closeErrorListOnGoTo"])
                 sm_backend.set_translate_docstrings_enabled(values["translateDocstrings"])
                 sm_backend.set_translate_error_messages_enabled(values["translateErrorMessages"])
                 sm_backend.set_indent_with_spaces_enabled(values["indentWithSpaces"])
@@ -4220,8 +4238,19 @@ class scriptmanager_mainwindow(wx.Frame):
             return
 
         if choice == wx.ID_NO:
-            # Open the prepared folder in Explorer so the user can add files
-            os.startfile(addon_dir)
+            try:
+                if sys.platform == "win32":
+                    os.startfile(addon_dir)
+                elif not wx.LaunchDefaultApplication(addon_dir):
+                    raise OSError(_("The default file manager could not be started."))
+            except OSError as error:
+                wx.MessageBox(
+                    _("The add-on folder could not be opened.\n{error}").format(error=str(error)),
+                    _("Error"),
+                    wx.OK | wx.ICON_ERROR,
+                )
+                shutil.rmtree(temp_dir, ignore_errors=True)
+                return
 
             show_hint = sm_backend.get_show_addon_folder_hint()
             hint_dlg = _AddonFolderHintDialog(self, show_hint=show_hint)
@@ -5040,11 +5069,22 @@ class scriptmanager_mainwindow(wx.Frame):
         sizer.Add(buttonSizer, 0, wx.ALL | wx.ALIGN_RIGHT, 10)
         dlg.SetSizerAndFit(sizer)
 
-        listBox.Bind(wx.EVT_LISTBOX_DCLICK, lambda evt: dlg.EndModal(wx.ID_OK))
+        def _onGoToError(evt):
+            selection = listBox.GetSelection()
+            if selection < 0 or selection >= len(self.errors):
+                return
+            self.current_error_index = selection
+            if sm_backend.get_close_error_list_on_go_to():
+                dlg.EndModal(wx.ID_OK)
+            else:
+                self._goto_error(selection)
+
+        gotoButton.Bind(wx.EVT_BUTTON, _onGoToError)
+        listBox.Bind(wx.EVT_LISTBOX_DCLICK, _onGoToError)
 
         def _onErrorListCharHook(evt):
             if evt.GetKeyCode() in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER):
-                dlg.EndModal(wx.ID_OK)
+                _onGoToError(evt)
                 return
             evt.Skip()
 
@@ -5060,6 +5100,7 @@ class scriptmanager_mainwindow(wx.Frame):
             return
         self.current_error_index = selection
         self._goto_error(selection)
+        self.text.SetFocus()
 
     def _is_script_definition_name(self, name):
         return str(name or "").lower().startswith("script_")

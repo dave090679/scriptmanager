@@ -2,6 +2,7 @@ import datetime
 import addonHandler
 import addonAPIVersion
 import os
+import sys
 import config
 import languageHandler
 import api
@@ -60,6 +61,7 @@ SCRIPTMANAGER_CONFIG_SPEC = {
 	"translateDocstrings": "boolean(default=False)",
 	"translateErrorMessages": "boolean(default=False)",
 	"showAddonFolderHint": "boolean(default=True)",
+	"closeErrorListOnGoTo": "boolean(default=False)",
 	"jumpMode": "string(default='scripts')",
 	"indentWithSpaces": "boolean(default=False)",
 	"indentWidth": "integer(default=4,min=1,max=12)",
@@ -235,6 +237,14 @@ def get_show_addon_folder_hint():
 
 def set_show_addon_folder_hint(enabled):
 	_get_scriptmanager_conf()["showAddonFolderHint"] = bool(enabled)
+
+
+def get_close_error_list_on_go_to():
+	return bool(_get_scriptmanager_conf().get("closeErrorListOnGoTo", False))
+
+
+def set_close_error_list_on_go_to(enabled):
+	_get_scriptmanager_conf()["closeErrorListOnGoTo"] = bool(enabled)
 
 
 _VALID_JUMP_MODES = ("scripts", "functionsOnly", "allDefinitions")
@@ -760,6 +770,7 @@ def get_default_addon_manifest_data():
 		'addon_docFileName': 'readme.html',
 		'addon_minimumNVDAVersion': addonAPIVersion.formatForGUI(addonAPIVersion.BACK_COMPAT_TO),
 		'addon_lastTestedNVDAVersion': addonAPIVersion.formatForGUI(addonAPIVersion.CURRENT),
+		'addon_platforms': sys.platform,
 		'addon_updateChannel': '',
 		'addon_license': '',
 		'addon_licenseURL': '',
@@ -943,6 +954,7 @@ def _write_runtime_manifest(addon_dir, manifest_data):
 		'version = {version}'.format(version=_quote_manifest_string(manifest_data['addon_version'])),
 		'minimumNVDAVersion = {version}'.format(version=manifest_data['addon_minimumNVDAVersion']),
 		'lastTestedNVDAVersion = {version}'.format(version=manifest_data['addon_lastTestedNVDAVersion']),
+		'platforms = {platforms}'.format(platforms=manifest_data['addon_platforms']),
 	]
 	if manifest_data['addon_changelog']:
 		manifest_lines.append('changelog = {changelog}'.format(changelog=_quote_manifest_multiline(manifest_data['addon_changelog'])))
